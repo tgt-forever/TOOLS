@@ -1618,8 +1618,12 @@
               <select class="mon-select" id="t5_setInterval" data-key="CHECK_INTERVAL_MIN"><option value="5">5분</option><option value="10">10분</option><option value="15">15분</option><option value="30">30분</option></select>
             </div>
             <div>
-              <label class="field-label">연속 몇 번 미노출이면 알림</label>
-              <input type="number" id="t5_setDown" data-key="DOWN_ALERT_AFTER" min="1" max="20">
+              <label class="field-label">미노출이 얼마나 계속되면 알림</label>
+              <select class="mon-select" id="t5_setDown" data-key="DOWN_ALERT_MINUTES">
+                <option value="30">30분</option><option value="60">1시간</option><option value="90">1시간 30분</option>
+                <option value="120">2시간</option><option value="180">3시간</option><option value="240">4시간</option>
+              </select>
+              <div class="hint">미노출·타사노출이 이 시간 동안 <b>끊김 없이</b> 계속될 때만 메일이 가요. 중간에 한 번이라도 노출되면 처음부터 다시 세요.</div>
             </div>
             <div>
               <label class="field-label">연속 몇 번 확인실패면 알림</label>

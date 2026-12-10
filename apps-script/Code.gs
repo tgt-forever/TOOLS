@@ -21,7 +21,7 @@ var SHEET = { ADV: '광고주', KW: '키워드', LOG: '로그', CONTRACT: '계�
 
 var HEADERS = {};
 HEADERS[SHEET.ADV] = ['광고주명', '네이버 customerId', '식별 문구(쉼표 구분)', '알림 이메일(선택)', '사용(Y/N)'];
-HEADERS[SHEET.KW] = ['광고주명', '키워드', '매체(PC/M)', '사용(Y/N)', '최근 상태', '최근 확인시각', '연속 미노출', '연속 확인실패', '마지막 알림시각', '최근 근거'];
+HEADERS[SHEET.KW] = ['광고주명', '키워드', '매체(PC/M)', '사용(Y/N)', '최근 상태', '최근 확인시각', '연속 미노출', '연속 확인실패', '마지막 알림시각', '최근 근거', '미노출 시작시각'];
 HEADERS[SHEET.LOG] = ['시각', '광고주명', '키워드', '매체', '결과', '근거', '메모'];
 HEADERS[SHEET.CONTRACT] = ['광고주명', '광고그룹명', '계약명', '계약 상태', '노출 시작', '노출 종료', '남은 일수', '계약 ID', '갱신시각'];
 HEADERS[SHEET.SET] = ['항목', '값', '설명'];
@@ -29,7 +29,7 @@ HEADERS[SHEET.BIZ] = ['광고주명', 'customerId', '잔액', '예산 잠금', '
 
 var DEFAULT_SETTINGS = [
   ['CHECK_INTERVAL_MIN', '10', '노출 확인 간격(분). 5/10/15/30 중 하나. 바꾼 뒤 setup() 또는 모니터링 설정 탭 "설정 저장"으로 트리거 재설치'],
-  ['DOWN_ALERT_AFTER', '2', '연속 몇 번 미노출이면 알림을 보낼지 (10분 간격이므로 2 = 20분 연속)'],
+  ['DOWN_ALERT_MINUTES', '120', '미노출·타사노출이 몇 분 동안 끊김 없이 계속되면 알림을 보낼지 (기본 120분 = 2시간). 중간에 한 번이라도 노출되면 처음부터 다시 셈'],
   ['FAIL_ALERT_AFTER', '3', '연속 몇 번 확인실패(차단·오류)면 알림을 보낼지'],
   ['REALERT_HOURS', '3', '같은 문제가 계속될 때 몇 시간마다 다시 알릴지'],
   ['EXPIRE_NOTICE_DAYS', '5', '계약 노출 종료 며칠 전부터 만료 임박 알림을 매일 보낼지. 같은 광고그룹에 새 계약이 잡혀 남은 기간이 이 일수를 넘으면 자동으로 멈춤'],
@@ -63,6 +63,9 @@ function setup() {
       sh.appendRow(HEADERS[name]);
       sh.setFrozenRows(1);
       sh.getRange(1, 1, 1, HEADERS[name].length).setFontWeight('bold');
+    } else if (sh.getLastColumn() < HEADERS[name].length) {
+      // 코드 업데이트로 열이 늘어난 경우 제목 줄만 새로 채움 (데이터는 그대로)
+      sh.getRange(1, 1, 1, HEADERS[name].length).setValues([HEADERS[name]]).setFontWeight('bold');
     }
   });
   var set = ss.getSheetByName(SHEET.SET);
@@ -150,7 +153,8 @@ function getKeywords_() {
       downStreak: Number(r[6] || 0),
       failStreak: Number(r[7] || 0),
       lastAlert: r[8] ? new Date(r[8]) : null,
-      lastEvidence: String(r[9] || '')
+      lastEvidence: String(r[9] || ''),
+      downSince: r[10] ? new Date(r[10]) : null
     };
   });
 }
@@ -196,18 +200,20 @@ function runCheck_() {
     var r = checkOne_(k.keyword, k.media, adv.patterns);
     var ts = new Date();
 
-    var downStreak = (r.result === RESULT.DOWN || r.result === RESULT.OTHER) ? k.downStreak + 1 : 0;
+    var isDown = r.result === RESULT.DOWN || r.result === RESULT.OTHER;
+    // 확인실패(네이버가 잠깐 막음 등)는 노출 여부를 모르는 것이라 미노출 시간을 끊지도, 늘리지도 않음
+    var downStreak = isDown ? k.downStreak + 1 : (r.result === RESULT.FAIL ? k.downStreak : 0);
     var failStreak = (r.result === RESULT.FAIL) ? k.failStreak + 1 : 0;
-    var prevStatus = k.lastStatus;
+    var downSince = isDown ? (k.downSince || ts) : (r.result === RESULT.FAIL ? k.downSince : null);
     var lastAlert = k.lastAlert;
 
-    var alert = decideAlert_(settings, prevStatus, r.result, downStreak, failStreak, lastAlert);
+    var alert = decideAlert_(settings, k, r.result, downSince, failStreak, ts);
     if (alert) {
-      alerts.push({ type: alert, keyword: k, adv: adv, result: r });
+      alerts.push({ type: alert, keyword: k, adv: adv, result: r, downSince: downSince || k.downSince });
       lastAlert = ts;
     }
 
-    kwSheet.getRange(k.row, 5, 1, 6).setValues([[r.result, ts, downStreak, failStreak, lastAlert || '', r.evidence]]);
+    kwSheet.getRange(k.row, 5, 1, 7).setValues([[r.result, ts, downStreak, failStreak, lastAlert || '', r.evidence, downSince || '']]);
     logRows.push([ts, k.advertiser, k.keyword, k.media, r.result, r.evidence, r.note || '']);
     done++;
     Utilities.sleep(400); // 네이버에 부담 주지 않도록 간격
@@ -331,29 +337,42 @@ function matchPatterns_(block, patterns) {
   return null;
 }
 
-/** 알림을 보낼지 결정: 'DOWN' | 'FAIL' | 'RECOVER' | null */
-function decideAlert_(settings, prevStatus, result, downStreak, failStreak, lastAlert) {
-  var downAfter = Number(settings.DOWN_ALERT_AFTER || 2);
+/**
+ * 알림을 보낼지 결정: 'DOWN' | 'FAIL' | 'RECOVER' | null
+ * - 미노출·타사노출: downSince(처음 미노출이 된 시각)부터 DOWN_ALERT_MINUTES(기본 120분)가 지나야 첫 알림,
+ *   그 뒤로는 REALERT_HOURS마다 재알림. 중간에 한 번이라도 '노출'이면 downSince가 지워져 처음부터 다시 셈.
+ * - 복구 알림은 "이번 문제 동안 실제로 알림이 나간 경우"에만 보냄
+ *   (예전엔 한 번 알림이 나간 키워드는 이후 잠깐 흔들렸다 돌아올 때마다 복구 메일이 갔음).
+ */
+function decideAlert_(settings, k, result, downSince, failStreak, now) {
+  var downMs = Number(settings.DOWN_ALERT_MINUTES || 120) * 60 * 1000;
   var failAfter = Number(settings.FAIL_ALERT_AFTER || 3);
   var realertMs = Number(settings.REALERT_HOURS || 3) * 3600 * 1000;
-  var sinceAlert = lastAlert ? Date.now() - lastAlert.getTime() : Infinity;
-  var wasProblem = prevStatus === RESULT.DOWN || prevStatus === RESULT.OTHER || prevStatus === RESULT.FAIL;
+  var t = now.getTime();
+  var lastAlertT = k.lastAlert ? k.lastAlert.getTime() : 0;
 
   if (result === RESULT.UP) {
-    // 문제 상태에서 알림까지 나갔던 건이 회복되면 복구 알림
-    return (wasProblem && lastAlert) ? 'RECOVER' : null;
+    var alertedForDown = k.downSince && lastAlertT && lastAlertT >= k.downSince.getTime();
+    var alertedForFail = k.failStreak >= failAfter && lastAlertT;
+    return (alertedForDown || alertedForFail) ? 'RECOVER' : null;
   }
   if (result === RESULT.DOWN || result === RESULT.OTHER) {
-    if (downStreak === downAfter) return 'DOWN';
-    if (downStreak > downAfter && sinceAlert >= realertMs) return 'DOWN';
-    return null;
+    if (!downSince || t - downSince.getTime() < downMs) return null;
+    var alertedThisTime = lastAlertT && lastAlertT >= downSince.getTime();
+    if (!alertedThisTime) return 'DOWN';
+    return (t - lastAlertT >= realertMs) ? 'DOWN' : null;
   }
   if (result === RESULT.FAIL) {
     if (failStreak === failAfter) return 'FAIL';
-    if (failStreak > failAfter && sinceAlert >= realertMs) return 'FAIL';
+    if (failStreak > failAfter && t - lastAlertT >= realertMs) return 'FAIL';
     return null;
   }
   return null;
+}
+
+function durText_(ms) {
+  var m = Math.max(0, Math.round(ms / 60000)), h = Math.floor(m / 60);
+  return (h ? h + '시간 ' : '') + (m % 60) + '분';
 }
 
 function appendLog_(rowsToAdd) {
@@ -398,6 +417,7 @@ function sendCheckAlerts_(settings, alerts) {
 
     var lines = items.map(function (a) {
       var label = a.type === 'RECOVER' ? '✅ 다시 노출됨' : a.type === 'FAIL' ? '❗ 확인 실패' : (a.result.result === RESULT.OTHER ? '⚠ 다른 광고주 노출' : '⚠ 미노출');
+      if (a.type === 'DOWN' && a.downSince) label += '<br><span style="font-size:12px;color:#BE185D">' + durText_(Date.now() - a.downSince.getTime()) + '째 계속 (' + fmtDateTime_(a.downSince) + '부터)</span>';
       return '<tr><td style="padding:6px 10px;border-bottom:1px solid #eee;"><b>' + a.keyword.keyword + '</b> <span style="color:#777">(' + a.keyword.media + ')</span></td>' +
         '<td style="padding:6px 10px;border-bottom:1px solid #eee;">' + label + '</td>' +
         '<td style="padding:6px 10px;border-bottom:1px solid #eee;color:#555;font-size:12px;">' + a.result.evidence + (a.result.note ? '<br>' + a.result.note : '') + '</td></tr>';
