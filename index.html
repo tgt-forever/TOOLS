@@ -591,6 +591,41 @@
   .mon-account .sub{ font-size:11.5px; color:var(--ink-soft); margin-top:3px; }
   .mon-account.active .sub{ color:var(--accent-dark); font-weight:600; }
   .mon-search{ display:flex; align-items:center; gap:12px; margin:0 0 12px; }
+  /* 화면 03 키워드 확장(t9) · 04 소재 검사(t10) */
+  .kx-chips{ display:flex; flex-wrap:wrap; gap:8px; margin-bottom:12px; }
+  .kx-chip{ display:inline-flex; align-items:center; gap:7px; border:1px solid var(--line-strong); background:var(--surface-2); border-radius:999px; padding:7px 13px; font-size:13px; cursor:pointer; font-family:var(--font-body); color:var(--ink); }
+  .kx-chip.on{ background:var(--accent); border-color:var(--accent); color:var(--on-accent); font-weight:700; }
+  .kx-chip .x{ font-size:10px; opacity:.45; padding:0 2px; }
+  .kx-chip .x:hover{ opacity:1; color:var(--danger); }
+  .kx-inline{ display:flex; gap:8px; align-items:center; flex-wrap:wrap; }
+  .kx-inline input[type="text"]{ width:auto; flex:1; min-width:160px; }
+  button.soft, label.soft{ display:inline-flex; align-items:center; gap:4px; background:var(--surface); color:var(--ink); border:1px solid var(--line-strong); border-radius:8px; padding:8px 14px; font-size:12.5px; font-weight:600; cursor:pointer; font-family:var(--font-body); }
+  button.soft:hover, label.soft:hover{ border-color:var(--accent-strong); background:var(--accent-soft); }
+  label.soft input{ display:none; }
+  .kx-note{ font-size:12px; color:var(--ink-soft); line-height:1.6; margin:8px 0 0; }
+  .kx-note:empty{ display:none; }
+  tr.kx-off td{ color:var(--ink-soft); text-decoration:line-through; background:var(--bg-soft); }
+  tr.kx-off td:last-child{ text-decoration:none; }
+  .ac-badge{ display:inline-block; font-size:11px; font-weight:700; border-radius:6px; padding:3px 8px; white-space:nowrap; }
+  .ac-badge.err{ background:var(--danger); color:#fff; }
+  .ac-badge.warn{ background:var(--gold-soft); color:var(--gold); border:1px solid var(--gold); }
+  .ac-table td{ vertical-align:top; }
+  .ac-table mark{ background:#FECACA; color:#991B1B; border-radius:3px; padding:0 1px; }
+  .ac-table mark.chg{ background:#BBF7D0; color:#14532D; }
+  .ac-orig{ min-width:160px; word-break:break-all; }
+  .ac-fix{ width:100%; min-width:200px; font-size:13px; font-family:var(--font-body); border:1px solid var(--line-strong); border-radius:7px; padding:7px 8px; background:var(--surface); color:var(--ink); }
+  .ac-fix:focus{ outline:2px solid var(--accent-strong); outline-offset:1px; }
+  .ac-cnt{ font-size:11px; color:var(--ink-soft); margin-top:3px; font-family:var(--font-mono); }
+  .ac-cnt.over{ color:var(--danger); font-weight:700; }
+  .ac-diff{ font-size:11.5px; color:var(--ink-soft); margin-top:3px; word-break:break-all; }
+  .ac-reasons{ margin:0; padding-left:16px; font-size:12px; line-height:1.55; min-width:200px; }
+  .ac-chars{ font-family:var(--font-mono); font-size:12px; white-space:nowrap; }
+  .ac-set summary{ cursor:pointer; font-weight:700; font-size:15px; }
+  .ac-set h3{ font-size:13.5px; margin:20px 0 6px; }
+  .ac-set table input[type="text"], .ac-set table input[type="number"]{ padding:6px 8px; font-size:12.5px; font-family:var(--font-body); }
+  .ac-set table select{ padding:6px 8px; font-size:12.5px; }
+  .ac-set tbody td{ padding:5px 6px; }
+
   /* 04 하위 탭 + 이미지 수정(편집기) */
   .t4-subtabs{ display:flex; gap:4px; background:var(--bg-soft); border-radius:12px; padding:4px; margin:0 0 18px; max-width:360px; }
   .t4-subtabs button{ all:unset; box-sizing:border-box; flex:1; text-align:center; padding:9px 0; border-radius:9px; font-size:13.5px; font-weight:700; color:var(--ink-soft); cursor:pointer; font-family:var(--font-body); }
@@ -849,24 +884,32 @@
         <span class="nav-index">02</span>
         <span class="nav-name">제외검색어</span>
       </button>
-      <button class="nav-item" data-tab="t4">
+      <button class="nav-item" data-tab="t9">
         <span class="nav-index">03</span>
+        <span class="nav-name">키워드 확장</span>
+      </button>
+      <button class="nav-item" data-tab="t10">
+        <span class="nav-index">04</span>
+        <span class="nav-name">소재 검사</span>
+      </button>
+      <button class="nav-item" data-tab="t4">
+        <span class="nav-index">05</span>
         <span class="nav-name">이미지 편집</span>
       </button>
       <button class="nav-item" data-tab="t8">
-        <span class="nav-index">04</span>
+        <span class="nav-index">06</span>
         <span class="nav-name">동영상 편집</span>
       </button>
       <button class="nav-item" data-tab="t5">
-        <span class="nav-index">05</span>
+        <span class="nav-index">07</span>
         <span class="nav-name">노출 모니터링</span>
       </button>
       <button class="nav-item" data-tab="t6">
-        <span class="nav-index">06</span>
+        <span class="nav-index">08</span>
         <span class="nav-name">모니터링 설정</span>
       </button>
       <button class="nav-item" data-tab="t7">
-        <span class="nav-index">07</span>
+        <span class="nav-index">09</span>
         <span class="nav-name">비즈머니</span>
       </button>
     </div>
@@ -975,10 +1018,209 @@
       </div>
     </section>
 
+    <!-- ============ TAB 9 (화면 번호 03 키워드 확장) ============ -->
+    <section class="panel" id="panel-t9">
+      <div class="panel-head">
+        <div class="eyebrow">TOOL 03 · KEYWORD</div>
+        <h1>키워드 확장</h1>
+        <p class="lead">업체명에 조합 단어를 붙여 키워드를 만들고, 정리·글자 수·중복 검사까지 한 번에 해요. <b>올린 파일은 이 PC 밖으로 나가지 않아요.</b></p>
+      </div>
+
+      <div class="card">
+        <div class="card-head"><span class="card-num">1</span><h2 class="card-title">업체명 · 사이트명</h2></div>
+        <p class="card-desc">한 줄에 하나씩 적어주세요. 한글·영문 표기 변형도 같이 적으면 돼요. 띄어쓰기·하이픈·점 같은 특수문자는 자동으로 빠지고, <b>영문 대소문자·띄어쓰기만 다른 이름은 같은 업체로 합쳐요</b> (예: prime-bit = PRIME BIT).</p>
+        <textarea class="mon-ta" id="kx_names" rows="4" placeholder="예)&#10;프라임비트&#10;prime-bit"></textarea>
+      </div>
+
+      <div class="card">
+        <div class="card-head"><span class="card-num">2</span><h2 class="card-title">사기 수법 <span style="font-weight:500;color:var(--ink-soft);font-size:13px;">(선택)</span></h2></div>
+        <p class="card-desc">고른 수법마다 <b>업체명+수법+단어</b> 키워드가 더 만들어져요. 안 고르면 <b>업체명+단어</b>만 만들어요. 여러 개 고를 수 있어요.</p>
+        <div class="kx-chips" id="kx_methods"></div>
+        <div class="kx-inline">
+          <input type="text" id="kx_methodNew" placeholder="다른 수법 추가 (예: 로또)">
+          <button class="soft" id="kx_methodAdd" type="button">+ 수법 추가</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-head"><span class="card-num">3</span><h2 class="card-title">유형 · 조합 단어</h2></div>
+        <p class="card-desc">유형을 고르면 그 유형의 조합 단어가 아래에 나와요. 단어는 <b>한 줄에 하나씩</b> 바로 고치면 돼요. 로펌 말고 다른 브랜드용 단어 묶음은 <b>"새 유형 만들기"</b>로 따로 저장하세요.</p>
+        <div class="radio-group" id="kx_types"></div>
+        <textarea class="mon-ta" id="kx_words" rows="7" placeholder="한 줄에 하나씩 (예: 사기피해)"></textarea>
+        <div class="kx-inline" style="margin-top:10px;">
+          <button class="soft" id="kx_typeNew" type="button">+ 새 유형 만들기</button>
+          <button class="soft" id="kx_typeRename" type="button">이름 바꾸기</button>
+          <button class="soft" id="kx_typeDel" type="button">이 유형 삭제</button>
+          <button class="ghost" id="kx_reset" type="button">처음 설정으로 되돌리기</button>
+        </div>
+        <p class="kx-note" id="kx_saveNote">고친 내용은 이 브라우저에 자동 저장돼요.</p>
+      </div>
+
+      <div class="card">
+        <div class="card-head"><span class="card-num">4</span><h2 class="card-title">계정의 기존 키워드 파일 <span style="font-weight:500;color:var(--ink-soft);font-size:13px;">(선택)</span></h2></div>
+        <p class="card-desc">네이버에서 내려받은 키워드 파일(CSV 또는 엑셀)을 올리면, <b>"키워드명" 열</b>에 이미 있는 키워드는 결과에서 빠져요.</p>
+        <label class="drop" id="kx_drop">
+          <input type="file" id="kx_file" accept=".csv,.xlsx,.xls,.txt">
+          <div class="drop-icon">CSV</div>
+          <div class="drop-text">
+            <div class="drop-name" id="kx_fileName">파일을 선택하세요</div>
+            <div class="drop-meta" id="kx_fileMeta">클릭하거나 끌어다 놓기 · CSV / XLSX</div>
+          </div>
+        </label>
+        <button class="ghost" id="kx_fileClear" type="button" style="display:none;margin-top:8px;">파일 빼기</button>
+      </div>
+
+      <div class="card">
+        <div class="card-head"><span class="card-num">5</span><h2 class="card-title">키워드 만들기</h2></div>
+        <div class="row">
+          <div class="field" style="max-width:180px;min-width:140px;">
+            <label class="field-label">최대 글자 수</label>
+            <input type="number" id="kx_maxLen" min="1" max="100">
+          </div>
+          <div class="field">
+            <label class="field-label">광고그룹ID <span style="font-weight:400;color:var(--ink-soft);">(선택 · 넣으면 엑셀에 광고그룹ID 열이 붙어요)</span></label>
+            <input type="text" id="kx_groupId" placeholder="예) grp-a001-01-000000000000000">
+          </div>
+        </div>
+        <button class="primary" id="kx_run" type="button" style="width:100%;">키워드 만들기</button>
+        <div class="status" id="kx_status"></div>
+
+        <div id="kx_out" style="display:none;">
+          <div class="summary">
+            <div class="stat"><div class="num" id="kx_sGen">-</div><div class="lbl">생성</div></div>
+            <div class="stat gold"><div class="num" id="kx_sDup">-</div><div class="lbl">중복 제외</div></div>
+            <div class="stat danger"><div class="num" id="kx_sLen">-</div><div class="lbl">글자 수 초과</div></div>
+            <div class="stat"><div class="num" id="kx_sOff">-</div><div class="lbl">직접 뺀 것</div></div>
+            <div class="stat ok"><div class="num" id="kx_sFinal">-</div><div class="lbl">최종</div></div>
+          </div>
+          <p class="kx-note" id="kx_merged"></p>
+          <div class="kx-inline" style="margin:12px 0;">
+            <button class="dark" id="kx_copy" type="button">📋 최종 키워드 복사</button>
+            <button class="primary" id="kx_download" type="button">엑셀 다운로드</button>
+          </div>
+          <label class="field-label">최종 키워드 <span style="font-weight:400;color:var(--ink-soft);">— 필요 없는 키워드는 "빼기"를 누르면 제외 목록으로 가요</span></label>
+          <div class="tablewrap"><table><thead><tr><th style="width:48px;">#</th><th>키워드</th><th style="width:70px;">글자 수</th><th style="width:90px;"></th></tr></thead><tbody id="kx_finalBody"></tbody></table></div>
+          <details style="margin-top:14px;">
+            <summary class="field-label" style="cursor:pointer;">제외된 키워드와 이유 보기 (<span id="kx_exCount">0</span>개)</summary>
+            <div class="tablewrap" style="margin-top:8px;"><table><thead><tr><th>키워드</th><th>이유</th></tr></thead><tbody id="kx_exBody"></tbody></table></div>
+          </details>
+        </div>
+      </div>
+
+      <div class="kx-inline" style="justify-content:flex-end;">
+        <span class="hint" style="margin:0;">설정(조합 단어·수법·금지 표현 등)을 다른 PC로 옮길 때</span>
+        <button class="soft kx-export" type="button">⬇ 설정 내보내기</button>
+        <label class="soft">⬆ 설정 불러오기<input type="file" class="kx-import" accept=".json"></label>
+      </div>
+    </section>
+
+    <!-- ============ TAB 10 (화면 번호 04 소재 검사) ============ -->
+    <section class="panel" id="panel-t10">
+      <div class="panel-head">
+        <div class="eyebrow">TOOL 04 · CREATIVE</div>
+        <h1>소재 검사</h1>
+        <p class="lead">네이버 소재 대량수정 CSV나 확장소재 엑셀을 올리면, 등록 전에 글자 수·특수문자·금지 표현을 검사해요. 고칠 내용은 <b>직접 승인한 것만</b> 새 파일에 반영되고, 원본 파일은 그대로예요.</p>
+      </div>
+
+      <div class="card">
+        <div class="card-head"><span class="card-num">1</span><h2 class="card-title">파일 올리고 검사하기</h2></div>
+        <div class="row">
+          <div class="field">
+            <label class="field-label">소재 파일 (CSV / XLSX)</label>
+            <label class="drop" id="ac_drop">
+              <input type="file" id="ac_file" accept=".csv,.xlsx,.xls,.txt">
+              <div class="drop-icon">CSV</div>
+              <div class="drop-text">
+                <div class="drop-name" id="ac_fileName">파일을 선택하세요</div>
+                <div class="drop-meta" id="ac_fileMeta">클릭하거나 끌어다 놓기</div>
+              </div>
+            </label>
+          </div>
+          <div class="field" style="max-width:300px;">
+            <label class="field-label">광고주 (금지 표현 기준)</label>
+            <select class="mon-select" id="ac_adv"></select>
+            <p class="hint">광고주별 금지·주의 표현은 아래 "검사 기준 고치기"에서 바꿀 수 있어요.</p>
+          </div>
+        </div>
+        <button class="primary" id="ac_run" type="button" style="width:100%;" disabled>검사하기</button>
+        <div class="status" id="ac_status"></div>
+      </div>
+
+      <div class="card" id="ac_out" style="display:none;">
+        <div class="card-head"><span class="card-num">2</span><h2 class="card-title">검사 결과</h2></div>
+        <div class="summary" style="margin-top:4px;">
+          <div class="stat danger"><div class="num" id="ac_sErr">-</div><div class="lbl">오류 있는 소재</div></div>
+          <div class="stat gold"><div class="num" id="ac_sWarn">-</div><div class="lbl">확인 필요 소재</div></div>
+          <div class="stat ok"><div class="num" id="ac_sOk">-</div><div class="lbl">정상 소재</div></div>
+          <div class="stat"><div class="num" id="ac_sAll">-</div><div class="lbl">검사한 소재</div></div>
+        </div>
+        <p class="kx-note" id="ac_sheets"></p>
+        <div class="radio-group" style="margin-top:12px;">
+          <label><input type="radio" name="ac_filter" value="all" checked> 전체 보기</label>
+          <label><input type="radio" name="ac_filter" value="err"> 오류만</label>
+          <label><input type="radio" name="ac_filter" value="warn"> 확인 필요만</label>
+        </div>
+        <div class="kx-inline" style="margin-bottom:10px;">
+          <button class="soft" id="ac_approveDots" type="button">· → / 수정안 전부 승인</button>
+          <button class="soft" id="ac_approveAuto" type="button">자동 수정안 전부 승인</button>
+          <button class="ghost" id="ac_clear" type="button">승인 모두 해제</button>
+        </div>
+        <p class="hint" style="margin:0 0 8px;">"반영"을 체크한 칸만 수정본에 들어가요. 수정안 칸을 직접 고치면 자동으로 체크돼요. 글자 수 초과·금지 표현은 자동으로 바꾸지 않으니 직접 고쳐주세요.</p>
+        <div class="tablewrap" style="max-height:620px;">
+          <table class="ac-table">
+            <thead><tr><th>반영</th><th>위치</th><th>항목</th><th>판정</th><th>문제 글자</th><th>이유</th><th>원문</th><th>수정안</th></tr></thead>
+            <tbody id="ac_body"></tbody>
+          </table>
+        </div>
+        <div class="kx-inline" style="margin-top:14px;">
+          <button class="primary" id="ac_download" type="button">수정본 다운로드 (<span id="ac_apCount">0</span>칸 반영)</button>
+          <button class="dark" id="ac_report" type="button">검사 결과표 엑셀</button>
+        </div>
+        <div class="status" id="ac_dlStatus"></div>
+        <p class="hint">소재ID·URL 등 다른 칸은 그대로 두고, 승인한 칸만 바뀌어요. CSV는 한글이 안 깨지는 UTF-8(BOM)로 저장돼요. 엑셀은 글자 색·굵기 같은 서식이 빠질 수 있어요(내용은 그대로).</p>
+      </div>
+
+      <div class="card">
+        <details class="ac-set" id="ac_set">
+          <summary>⚙ 검사 기준 고치기 (글자 수 · 금지 표현)</summary>
+          <p class="kx-note">고친 내용은 이 브라우저에 자동 저장돼요. 바꾼 뒤에는 "검사하기"를 다시 눌러주세요.</p>
+
+          <h3>글자 수 제한 <span style="font-weight:400;color:var(--ink-soft);font-size:12px;">— 파일의 열 이름이 아래 "열 이름" 중 하나와 같으면 그 기준으로 검사해요 (공백 포함, {keyword:기본문구}는 기본문구로 계산)</span></h3>
+          <div class="tablewrap" style="max-height:none;">
+            <table><thead><tr><th>항목</th><th style="width:90px;">최대 글자</th><th>열 이름 (쉼표로 여러 개)</th><th style="width:70px;">비면 오류</th><th style="width:50px;"></th></tr></thead>
+            <tbody id="ac_fieldsBody"></tbody></table>
+          </div>
+          <button class="soft" id="ac_fieldAdd" type="button" style="margin-top:8px;">+ 항목 추가</button>
+
+          <h3>금지 · 주의 표현 — <span id="ac_ruleAdvName"></span></h3>
+          <div class="kx-inline" style="margin-bottom:8px;">
+            <button class="soft" id="ac_advNew" type="button">+ 새 광고주</button>
+            <button class="soft" id="ac_advRename" type="button">이름 바꾸기</button>
+            <button class="soft" id="ac_advDel" type="button">이 광고주 삭제</button>
+          </div>
+          <div id="ac_rulesWrap">
+            <div class="tablewrap" style="max-height:none;">
+              <table><thead><tr><th>표현</th><th style="width:150px;">종류</th><th>바꿀 말 (비우면 직접 고치기)</th><th style="width:50px;"></th></tr></thead>
+              <tbody id="ac_rulesBody"></tbody></table>
+            </div>
+            <button class="soft" id="ac_ruleAdd" type="button" style="margin-top:8px;">+ 표현 추가</button>
+            <p class="kx-note">띄어쓰기와 숫자 사이 쉼표는 무시하고 찾아요. 예) "12000건"을 넣으면 "12,000건"도 찾고, "공직 경력"을 넣으면 "공직경력"도 찾아요.</p>
+          </div>
+
+          <div class="kx-inline" style="margin-top:18px;">
+            <button class="ghost" id="ac_reset" type="button">처음 설정으로 되돌리기</button>
+            <span style="flex:1;"></span>
+            <button class="soft kx-export" type="button">⬇ 설정 내보내기</button>
+            <label class="soft">⬆ 설정 불러오기<input type="file" class="kx-import" accept=".json"></label>
+          </div>
+        </details>
+      </div>
+    </section>
+
     <!-- ============ TAB 4 ============ -->
     <section class="panel" id="panel-t4">
       <div class="panel-head">
-        <div class="eyebrow">TOOL 03 · IMAGE</div>
+        <div class="eyebrow">TOOL 05 · IMAGE</div>
         <h1>이미지 편집</h1>
         <p class="lead"><b>형식 변경</b>에서는 자르기·용량·크기·파일 형식을, <b>이미지 수정</b>에서는 색 보정·글자·워터마크·모자이크·배경 제거 같은 편집을 해요. 모든 처리는 브라우저 안에서 끝나고, 이미지가 서버로 전송되지 않아요.</p>
       </div>
@@ -1276,7 +1518,7 @@
     <!-- ============ TAB 8 (화면 번호 04 동영상 편집) ============ -->
     <section class="panel" id="panel-t8">
       <div class="panel-head">
-        <div class="eyebrow">TOOL 04 · VIDEO</div>
+        <div class="eyebrow">TOOL 06 · VIDEO</div>
         <h1>동영상 편집</h1>
         <p class="lead">영상을 자르고 이어붙이고, 광고 규격에 맞추고, 자막·로고·배경음악을 넣어 MP4로 저장해요. 모든 처리는 브라우저 안에서 끝나고 영상이 서버로 전송되지 않아요.</p>
       </div>
@@ -1458,7 +1700,7 @@
     <!-- ============ TAB 5 ============ -->
     <section class="panel" id="panel-t5">
       <div class="panel-head">
-        <div class="eyebrow">TOOL 05 · MONITOR</div>
+        <div class="eyebrow">TOOL 07 · MONITOR</div>
         <h1>브랜드검색 노출 모니터링</h1>
         <p class="lead">등록한 키워드의 브랜드검색 광고 노출 상태예요. <b>PC</b>·<b>모바일</b> 버튼이 <b>초록이면 노출, 빨강이면 미노출</b>이에요. 광고주·키워드 등록과 알림 설정은 <b>모니터링 설정</b> 탭에서 해요.</p>
       </div>
@@ -1530,7 +1772,7 @@
     <!-- ============ TAB 6 ============ -->
     <section class="panel" id="panel-t6">
       <div class="panel-head">
-        <div class="eyebrow">TOOL 06 · SETTINGS</div>
+        <div class="eyebrow">TOOL 08 · SETTINGS</div>
         <h1>모니터링 설정</h1>
         <p class="lead">노출 모니터링에서 감시할 <b>광고주와 키워드</b>를 등록하고 <b>알림</b>을 설정해요. 처음 한 번은 Apps Script 웹앱에 연결해야 해요 (설치 방법은 저장소의 <b>노출모니터링_설치안내.md</b>).</p>
       </div>
@@ -1662,7 +1904,7 @@
     <!-- ============ TAB 7 ============ -->
     <section class="panel" id="panel-t7">
       <div class="panel-head">
-        <div class="eyebrow">TOOL 07 · BIZMONEY</div>
+        <div class="eyebrow">TOOL 09 · BIZMONEY</div>
         <h1>비즈머니 잔액</h1>
         <p class="lead">모니터링 설정 탭에 등록한 광고주의 네이버 비즈머니 잔액을 <b>노출 확인과 같은 간격(기본 10분)</b>으로 가져와요. 잔액이 기준 금액(기본 10만원) 이하이거나 예산 잠금이 걸리면 이메일로 알려줘요.</p>
       </div>
@@ -4438,6 +4680,740 @@ async function saveWorkbookFile(wb, filename){
   renderAccounts(false);
   const saved = cfg();
   if(saved.url && saved.token){ urlEl.value = saved.url; tokenEl.value = saved.token; load(true); }
+})();
+
+/* ================= TOOL 9·10 공용 (화면 03 키워드 확장 · 04 소재 검사) =================
+   CSV(UTF-8/EUC-KR 자동 인식)·XLSX 읽기, 설정 저장(localStorage), 설정 파일 내보내기/불러오기.
+   파일은 브라우저 안에서만 읽고, 어디로도 보내지 않음. */
+const KX = (function(){
+  function esc(s){ return String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
+  function decodeText(buf){
+    const u8 = new Uint8Array(buf);
+    try{ return { text: new TextDecoder('utf-8', { fatal:true }).decode(u8).replace(/^\uFEFF/, ''), encoding:'UTF-8' }; }
+    catch(e){ return { text: new TextDecoder('euc-kr').decode(u8), encoding:'EUC-KR' }; }
+  }
+  function parseCSV(text){
+    const first = text.split(/\r?\n/, 1)[0] || '';
+    const delim = first.split('\t').length > first.split(',').length ? '\t' : ',';
+    const eol = /\r\n/.test(text) ? '\r\n' : '\n';
+    const rows = []; let row = [], f = '', q = false, i = 0;
+    while(i < text.length){
+      const c = text[i];
+      if(q){
+        if(c === '"'){ if(text[i+1] === '"'){ f += '"'; i += 2; continue; } q = false; i++; continue; }
+        f += c; i++; continue;
+      }
+      if(c === '"' && f === ''){ q = true; i++; continue; }
+      if(c === delim){ row.push(f); f = ''; i++; continue; }
+      if(c === '\r' && text[i+1] === '\n'){ i++; continue; }
+      if(c === '\n' || c === '\r'){ row.push(f); rows.push(row); row = []; f = ''; i++; continue; }
+      f += c; i++;
+    }
+    if(f !== '' || row.length){ row.push(f); rows.push(row); }
+    return { rows, delim, eol, trailing: /[\r\n]$/.test(text) };
+  }
+  function toCSV(rows, delim, eol){
+    const need = delim === '\t' ? /["\r\n\t]/ : /["\r\n,]/;
+    return rows.map(r => r.map(v => { v = v == null ? '' : String(v); return need.test(v) ? '"' + v.replace(/"/g, '""') + '"' : v; }).join(delim)).join(eol);
+  }
+  async function readTable(file){
+    const buf = await file.arrayBuffer();
+    const ext = (file.name.split('.').pop() || '').toLowerCase();
+    if(ext === 'csv' || ext === 'txt' || ext === 'tsv'){
+      const d = decodeText(buf); const p = parseCSV(d.text);
+      return { kind:'csv', name:file.name, buf, encoding:d.encoding, delim:p.delim, eol:p.eol, trailing:p.trailing,
+               sheets:[{ name:'CSV', aoa:p.rows, r0:0, c0:0 }] };
+    }
+    const wb = XLSX.read(new Uint8Array(buf), { type:'array' });
+    const sheets = wb.SheetNames.map(n => {
+      const ws = wb.Sheets[n];
+      if(!ws['!ref']) return { name:n, aoa:[], r0:0, c0:0 };
+      const rg = XLSX.utils.decode_range(ws['!ref']);
+      return { name:n, aoa: XLSX.utils.sheet_to_json(ws, { header:1, raw:false, defval:'', blankrows:true }), r0:rg.s.r, c0:rg.s.c };
+    });
+    return { kind:'xlsx', name:file.name, buf, sheets };
+  }
+  // 열 이름 비교용: 괄호 설명·공백·기호를 빼고 소문자로 ("제목(15자)" → "제목")
+  function hnorm(s){ return String(s == null ? '' : s).replace(/\(.*?\)|\[.*?\]/g, '').replace(/[\s_\-·*:]/g, '').toLowerCase(); }
+  function findHeader(aoa, test, maxScan){
+    let best = -1, bestN = 0;
+    for(let i = 0; i < Math.min(aoa.length, maxScan || 30); i++){
+      const n = (aoa[i] || []).filter(v => test(hnorm(v))).length;
+      if(n > bestN){ bestN = n; best = i; }
+    }
+    return best;
+  }
+  function load(key){ try{ return JSON.parse(localStorage.getItem(key) || 'null'); }catch(e){ return null; } }
+  function store(key, v){ try{ localStorage.setItem(key, JSON.stringify(v)); }catch(e){} }
+  function clone(o){ return JSON.parse(JSON.stringify(o)); }
+  function today(){ const d = new Date(); return d.getFullYear() + String(d.getMonth()+1).padStart(2,'0') + String(d.getDate()).padStart(2,'0'); }
+  function show(el, type, html){ el.className = 'status ' + type; el.innerHTML = html; }
+  function setupDrop(label, input, onFile){
+    ['dragenter','dragover'].forEach(ev => label.addEventListener(ev, e => { e.preventDefault(); label.classList.add('drag'); }));
+    ['dragleave','drop'].forEach(ev => label.addEventListener(ev, e => { e.preventDefault(); label.classList.remove('drag'); }));
+    label.addEventListener('drop', e => { const f = e.dataTransfer && e.dataTransfer.files[0]; if(f) onFile(f); });
+    input.addEventListener('change', () => { const f = input.files[0]; if(f) onFile(f); input.value = ''; });
+  }
+  async function exportSettings(){
+    const data = { app:'종합 작업 도구', kind:'settings', savedAt:new Date().toISOString(), kx:load('wb_kx_v1'), ac:load('wb_ac_v1') };
+    const blob = new Blob([JSON.stringify(data, null, 2)], { type:'application/json' });
+    try{ await saveFile('종합작업도구_설정_' + today() + '.json', blob); }catch(e){ alert(downloadErrorMessage(e)); }
+  }
+  async function importSettings(file){
+    let d; try{ d = JSON.parse(await file.text()); }catch(e){ alert('설정 파일을 읽을 수 없어요.'); return; }
+    if(!d || (!d.kx && !d.ac)){ alert('이 도구에서 내보낸 설정 파일이 아니에요.'); return; }
+    if(!confirm('지금 설정을 이 파일의 설정으로 바꿀까요?')) return;
+    if(d.kx) store('wb_kx_v1', d.kx);
+    if(d.ac) store('wb_ac_v1', d.ac);
+    window.dispatchEvent(new Event('kx:settings'));
+    alert('설정을 불러왔어요.');
+  }
+  document.addEventListener('click', e => { if(e.target.closest && e.target.closest('.kx-export')) exportSettings(); });
+  document.addEventListener('change', e => {
+    const t = e.target;
+    if(t.classList && t.classList.contains('kx-import') && t.files[0]){ importSettings(t.files[0]); t.value = ''; }
+  });
+  async function copyText(text){
+    try{ await navigator.clipboard.writeText(text); return true; }
+    catch(e){
+      const ta = document.createElement('textarea'); ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0';
+      document.body.appendChild(ta); ta.select(); let ok = false; try{ ok = document.execCommand('copy'); }catch(_){}
+      document.body.removeChild(ta); return ok;
+    }
+  }
+  return { esc, readTable, toCSV, hnorm, findHeader, load, store, clone, today, show, setupDrop, copyText };
+})();
+
+/* ================= TOOL 9 (화면 03) : 키워드 확장 · 중복 정리 =================
+   업체명 × (단어) / 업체명 × 수법 × (단어). 업체명 단독·단어 단독은 만들지 않음.
+   정리: 한글·영문·숫자 말고는 전부 제거. 중복 비교는 영문 대소문자 무시. 결과 표기는 처음 입력한 그대로. */
+(function(){
+  const $ = id => document.getElementById(id);
+  const KEY = 'wb_kx_v1';
+  const BASE = ['사기','사기피해','사기피해구제','피해구제'];
+  const DEF = {
+    maxLen:25,
+    methods:['코인','투자','리딩방','부업','팀미션'],
+    types:[
+      { name:'일반', words:BASE.slice() },
+      { name:'사칭', words:BASE.concat(['사칭사기','사칭사기피해','사칭사기피해구제']) },
+      { name:'로맨스스캠', words:BASE.concat(['로맨스스캠','로맨스스캠사기','로맨스스캠피해','로맨스스캠피해구제']) }
+    ],
+    typeIdx:0
+  };
+  let S;
+  function loadS(){
+    const v = KX.load(KEY); S = KX.clone(DEF);
+    if(v){
+      if(Array.isArray(v.types) && v.types.length) S.types = v.types;
+      if(Array.isArray(v.methods)) S.methods = v.methods;
+      if(v.maxLen) S.maxLen = v.maxLen;
+      if(typeof v.typeIdx === 'number') S.typeIdx = Math.max(0, Math.min(v.typeIdx, S.types.length - 1));
+    }
+  }
+  let noteT = null;
+  function saveS(){
+    KX.store(KEY, S);
+    const n = $('kx_saveNote'); n.textContent = '✓ 자동 저장됨';
+    clearTimeout(noteT); noteT = setTimeout(() => { n.textContent = '고친 내용은 이 브라우저에 자동 저장돼요.'; }, 1500);
+  }
+  const norm = s => String(s == null ? '' : s).normalize('NFC').replace(/[^0-9A-Za-z가-힣ㄱ-ㅎㅏ-ㅣ]/g, '');
+  const keyOf = s => norm(s).toLowerCase();
+  const lenOf = s => Array.from(s).length;
+  const sel = new Set();
+  let existing = null, result = null;
+
+  function renderMethods(){
+    $('kx_methods').innerHTML = S.methods.map((m, i) =>
+      `<button type="button" class="kx-chip${sel.has(m) ? ' on' : ''}" data-i="${i}">${KX.esc(m)}<span class="x" data-del="${i}" title="목록에서 지우기">✕</span></button>`
+    ).join('') || '<span class="hint" style="margin:0;">수법 목록이 비어 있어요. 아래에서 추가하세요.</span>';
+  }
+  $('kx_methods').addEventListener('click', e => {
+    const del = e.target.closest('[data-del]');
+    if(del){
+      const m = S.methods[+del.dataset.del];
+      if(!confirm(`"${m}"을(를) 수법 목록에서 지울까요?`)) return;
+      sel.delete(m); S.methods.splice(+del.dataset.del, 1); saveS(); renderMethods(); return;
+    }
+    const b = e.target.closest('.kx-chip'); if(!b) return;
+    const m = S.methods[+b.dataset.i]; sel.has(m) ? sel.delete(m) : sel.add(m); renderMethods();
+  });
+  function addMethod(){
+    const v = norm($('kx_methodNew').value); if(!v) return;
+    let m = S.methods.find(x => keyOf(x) === v.toLowerCase());
+    if(!m){ S.methods.push(v); m = v; saveS(); }
+    sel.add(m); $('kx_methodNew').value = ''; renderMethods();
+  }
+  $('kx_methodAdd').addEventListener('click', addMethod);
+  $('kx_methodNew').addEventListener('keydown', e => { if(e.key === 'Enter') addMethod(); });
+
+  function renderTypes(){
+    $('kx_types').innerHTML = S.types.map((t, i) =>
+      `<label><input type="radio" name="kx_type" value="${i}"${i === S.typeIdx ? ' checked' : ''}> ${KX.esc(t.name)} <span class="kx-cnt" style="color:var(--ink-soft);font-size:11.5px;">(${t.words.length}개)</span></label>`
+    ).join('');
+    $('kx_words').value = S.types[S.typeIdx].words.join('\n');
+  }
+  $('kx_types').addEventListener('change', e => { if(e.target.name === 'kx_type'){ S.typeIdx = +e.target.value; saveS(); renderTypes(); } });
+  $('kx_words').addEventListener('input', () => {
+    S.types[S.typeIdx].words = $('kx_words').value.split('\n').map(s => s.trim()).filter(Boolean);
+    saveS();
+    const c = $('kx_types').querySelectorAll('.kx-cnt')[S.typeIdx]; if(c) c.textContent = `(${S.types[S.typeIdx].words.length}개)`;
+  });
+  $('kx_typeNew').addEventListener('click', () => {
+    const name = (prompt('새 유형 이름을 적어주세요 (예: 쇼핑몰 브랜드)') || '').trim(); if(!name) return;
+    S.types.push({ name, words:[] }); S.typeIdx = S.types.length - 1; saveS(); renderTypes(); $('kx_words').focus();
+  });
+  $('kx_typeRename').addEventListener('click', () => {
+    const t = S.types[S.typeIdx]; const name = (prompt('새 이름', t.name) || '').trim(); if(!name) return;
+    t.name = name; saveS(); renderTypes();
+  });
+  $('kx_typeDel').addEventListener('click', () => {
+    if(S.types.length <= 1){ alert('유형은 하나 이상 있어야 해요.'); return; }
+    if(!confirm(`"${S.types[S.typeIdx].name}" 유형을 삭제할까요?`)) return;
+    S.types.splice(S.typeIdx, 1); S.typeIdx = 0; saveS(); renderTypes();
+  });
+  $('kx_reset').addEventListener('click', () => {
+    if(!confirm('유형·조합 단어·수법·최대 글자 수를 처음 설정으로 되돌릴까요? (직접 만든 유형도 지워져요)')) return;
+    S = KX.clone(DEF); sel.clear(); saveS(); renderAll();
+  });
+  $('kx_maxLen').addEventListener('change', () => { const v = parseInt($('kx_maxLen').value, 10); if(v > 0){ S.maxLen = v; saveS(); } });
+
+  // 기존 키워드 파일
+  KX.setupDrop($('kx_drop'), $('kx_file'), async f => {
+    $('kx_fileName').textContent = f.name; $('kx_fileMeta').textContent = '읽는 중…';
+    try{
+      const t = await KX.readTable(f);
+      const map = new Map(); let col = '';
+      for(const sh of t.sheets){
+        let h = KX.findHeader(sh.aoa, v => v === '키워드명');
+        let want = '키워드명';
+        if(h < 0){ h = KX.findHeader(sh.aoa, v => v === '키워드'); want = '키워드'; }
+        if(h < 0) continue;
+        const c = sh.aoa[h].findIndex(v => KX.hnorm(v) === want);
+        col = String(sh.aoa[h][c]);
+        for(let r = h + 1; r < sh.aoa.length; r++){
+          const v = sh.aoa[r] && sh.aoa[r][c]; const k = keyOf(v);
+          if(k && !map.has(k)) map.set(k, String(v).trim());
+        }
+      }
+      if(!col){
+        existing = null; $('kx_drop').classList.remove('filled'); $('kx_fileClear').style.display = '';
+        $('kx_fileMeta').innerHTML = '<span style="color:var(--danger);font-weight:700;">"키워드명" 열을 찾지 못했어요. 첫 줄 근처에 "키워드명"이라는 제목 칸이 있는지 확인해주세요.</span>';
+        return;
+      }
+      existing = { map, name:f.name };
+      $('kx_drop').classList.add('filled'); $('kx_fileClear').style.display = '';
+      $('kx_fileMeta').textContent = `기존 키워드 ${map.size.toLocaleString()}개 읽음 ("${col}" 열${t.encoding ? ', ' + t.encoding : ''})`;
+    }catch(e){
+      existing = null; $('kx_drop').classList.remove('filled');
+      $('kx_fileMeta').innerHTML = '<span style="color:var(--danger);font-weight:700;">파일을 읽지 못했어요: ' + KX.esc(e.message || e) + '</span>';
+    }
+  });
+  $('kx_fileClear').addEventListener('click', () => {
+    existing = null; $('kx_drop').classList.remove('filled'); $('kx_fileClear').style.display = 'none';
+    $('kx_fileName').textContent = '파일을 선택하세요'; $('kx_fileMeta').textContent = '클릭하거나 끌어다 놓기 · CSV / XLSX';
+  });
+
+  // 만들기
+  $('kx_run').addEventListener('click', () => {
+    const st = $('kx_status');
+    const raw = $('kx_names').value.split(/[\n,]/).map(s => s.trim()).filter(Boolean);
+    if(!raw.length){ KX.show(st, 'error', '업체명·사이트명을 한 개 이상 적어주세요.'); return; }
+    const names = [], merged = [], skipped = [], nameMap = new Map();
+    for(const r of raw){
+      const n = norm(r); if(!n){ skipped.push(r); continue; }
+      const k = n.toLowerCase();
+      if(nameMap.has(k)){ merged.push([r, nameMap.get(k)]); continue; }
+      nameMap.set(k, n); names.push(n);
+    }
+    const words = [], wk = new Set();
+    for(const w of S.types[S.typeIdx].words){ const n = norm(w); if(n && !wk.has(n.toLowerCase())){ wk.add(n.toLowerCase()); words.push(n); } }
+    if(!words.length){ KX.show(st, 'error', '조합 단어가 비어 있어요. 3번 칸에 단어를 적어주세요.'); return; }
+    const methods = S.methods.filter(m => sel.has(m)).map(norm).filter(Boolean);
+    const maxLen = Math.max(1, parseInt($('kx_maxLen').value, 10) || 25);
+
+    const gen = [];
+    for(const n of names){
+      for(const w of words) gen.push(n + w);
+      for(const m of methods) for(const w of words) gen.push(n + m + w);
+    }
+    const final = [], excluded = [], seen = new Map();
+    for(const kw of gen){
+      const L = lenOf(kw);
+      if(L > maxLen){ excluded.push({ kw, reason:`글자 수 초과 (${L}자 / 최대 ${maxLen}자)`, type:'len' }); continue; }
+      const k = kw.toLowerCase();
+      if(seen.has(k)){ excluded.push({ kw, reason:`새로 만든 키워드끼리 중복 ("${seen.get(k)}"와 같음)`, type:'dup' }); continue; }
+      seen.set(k, kw);
+      if(existing && existing.map.has(k)){ excluded.push({ kw, reason:`계정에 이미 있음 (기존: "${existing.map.get(k)}")`, type:'exist' }); continue; }
+      final.push({ kw, len:L, off:false });
+    }
+    result = { final, excluded, gen:gen.length, typeName:S.types[S.typeIdx].name, names, merged, skipped, methods };
+    st.className = 'status';
+    render();
+  });
+
+  function render(){
+    if(!result){ $('kx_out').style.display = 'none'; return; }
+    const R = result;
+    const off = R.final.filter(f => f.off);
+    $('kx_out').style.display = '';
+    $('kx_sGen').textContent = R.gen.toLocaleString();
+    $('kx_sDup').textContent = R.excluded.filter(e => e.type !== 'len').length.toLocaleString();
+    $('kx_sLen').textContent = R.excluded.filter(e => e.type === 'len').length.toLocaleString();
+    $('kx_sOff').textContent = off.length.toLocaleString();
+    $('kx_sFinal').textContent = (R.final.length - off.length).toLocaleString();
+    const notes = [];
+    notes.push(`유형 "${KX.esc(R.typeName)}" · 업체명 ${R.names.length}개` + (R.methods.length ? ` · 수법 ${R.methods.map(KX.esc).join(', ')}` : ' · 수법 없음') + (existing ? ` · 기존 키워드 ${existing.map.size.toLocaleString()}개와 비교` : ' · 기존 키워드 파일 없음'));
+    if(R.merged.length) notes.push('같은 업체로 합친 이름: ' + R.merged.map(([a, b]) => `"${KX.esc(a)}" → ${KX.esc(b)}`).join(', '));
+    if(R.skipped.length) notes.push('글자가 없어 뺀 업체명: ' + R.skipped.map(s => `"${KX.esc(s)}"`).join(', '));
+    $('kx_merged').innerHTML = notes.join('<br>');
+    $('kx_finalBody').innerHTML = R.final.map((f, i) =>
+      `<tr class="${f.off ? 'kx-off' : ''}"><td>${i + 1}</td><td>${KX.esc(f.kw)}</td><td>${f.len}</td><td><button class="ghost" type="button" data-i="${i}">${f.off ? '되살리기' : '빼기'}</button></td></tr>`
+    ).join('') || '<tr><td colspan="4" style="color:var(--ink-soft);">남은 키워드가 없어요.</td></tr>';
+    const ex = allExcluded();
+    $('kx_exCount').textContent = ex.length.toLocaleString();
+    $('kx_exBody').innerHTML = ex.map(e => `<tr><td>${KX.esc(e.kw)}</td><td>${KX.esc(e.reason)}</td></tr>`).join('') || '<tr><td colspan="2" style="color:var(--ink-soft);">제외된 키워드가 없어요.</td></tr>';
+  }
+  function allExcluded(){ return result.excluded.concat(result.final.filter(f => f.off).map(f => ({ kw:f.kw, reason:'직접 뺌' }))); }
+  function activeKws(){ return result ? result.final.filter(f => !f.off).map(f => f.kw) : []; }
+  $('kx_finalBody').addEventListener('click', e => {
+    const b = e.target.closest('button[data-i]'); if(!b || !result) return;
+    const f = result.final[+b.dataset.i]; f.off = !f.off; render();
+  });
+  $('kx_copy').addEventListener('click', async () => {
+    const list = activeKws(); const st = $('kx_status');
+    if(!list.length){ KX.show(st, 'warn', '복사할 키워드가 없어요.'); return; }
+    const ok = await KX.copyText(list.join('\n'));
+    KX.show(st, ok ? 'ok' : 'error', ok ? `최종 키워드 ${list.length.toLocaleString()}개를 복사했어요. 붙여넣기(Ctrl+V)하면 한 줄에 하나씩 들어가요.` : '복사하지 못했어요. 엑셀 다운로드를 이용해주세요.');
+  });
+  $('kx_download').addEventListener('click', async () => {
+    if(!result) return;
+    const st = $('kx_status'); const list = activeKws();
+    const gid = $('kx_groupId').value.trim();
+    const reg = gid ? [['광고그룹ID','키워드']].concat(list.map(k => [gid, k])) : [['키워드']].concat(list.map(k => [k]));
+    const ex = [['키워드','이유']].concat(allExcluded().map(e => [e.kw, e.reason]));
+    const wb = XLSX.utils.book_new();
+    const ws1 = XLSX.utils.aoa_to_sheet(reg); ws1['!cols'] = gid ? [{ wch:32 }, { wch:30 }] : [{ wch:30 }];
+    const ws2 = XLSX.utils.aoa_to_sheet(ex); ws2['!cols'] = [{ wch:30 }, { wch:44 }];
+    XLSX.utils.book_append_sheet(wb, ws1, '등록용 키워드');
+    XLSX.utils.book_append_sheet(wb, ws2, '제외된 키워드');
+    const r = await saveWorkbookFile(wb, `키워드확장_${result.names[0] || '결과'}_${KX.today()}.xlsx`);
+    if(r.ok) KX.show(st, 'ok', `엑셀을 저장했어요. (등록용 ${list.length.toLocaleString()}개 / 제외 ${(ex.length - 1).toLocaleString()}개)`);
+    else KX.show(st, 'error', downloadErrorMessage(r.err));
+  });
+
+  function renderAll(){ renderMethods(); renderTypes(); $('kx_maxLen').value = S.maxLen; }
+  window.addEventListener('kx:settings', () => { loadS(); sel.clear(); renderAll(); });
+  loadS(); renderAll();
+})();
+
+/* ================= TOOL 10 (화면 04) : 광고 소재 등록 전 검사 =================
+   글자 수(공백 포함, {keyword:기본문구}→기본문구) · 가운뎃점(·→/ 제안) · 특수문자/이모지/보이지 않는 문자 ·
+   빈 칸 · 광고주별 금지/주의 표현 · {keyword:} 문법 · URL 형식 · 같은 그룹 똑같은 소재.
+   수정은 사용자가 "반영" 체크한 칸만, 원본과 같은 형식의 새 파일로 내려받음. */
+(function(){
+  const $ = id => document.getElementById(id);
+  const KEY = 'wb_ac_v1';
+  const DEF = {
+    fields:[
+      { label:'제목', limit:15, headers:'제목', required:true },
+      { label:'설명문구', limit:45, headers:'설명문구, 설명', required:true },
+      { label:'추가제목', limit:15, headers:'추가제목', required:false },
+      { label:'추가설명', limit:45, headers:'추가설명, 추가설명문구', required:false },
+      { label:'홍보문구', limit:14, headers:'홍보문구', required:false }
+    ],
+    advertisers:[{ name:'법무법인 마중', rules:[
+      { word:'본사', level:'금지', to:'' },
+      { word:'지사', level:'금지', to:'' },
+      { word:'출신', level:'금지', to:'' },
+      { word:'특화', level:'금지', to:'' },
+      { word:'공직 경력', level:'금지', to:'' },
+      { word:'공직실무 경험', level:'금지', to:'' },
+      { word:'12000건', level:'금지', to:'13000건' }
+    ]}],
+    adv:'법무법인 마중'
+  };
+  let S;
+  function loadS(){
+    const v = KX.load(KEY); S = KX.clone(DEF);
+    if(v){
+      if(Array.isArray(v.fields) && v.fields.length) S.fields = v.fields;
+      if(Array.isArray(v.advertisers)) S.advertisers = v.advertisers;
+      if(typeof v.adv === 'string') S.adv = v.adv;
+    }
+  }
+  function saveS(){ KX.store(KEY, S); if(T && cells) KX.show($('ac_status'), 'warn', '검사 기준이 바뀌었어요. 새 기준을 적용하려면 "검사하기"를 다시 눌러주세요.'); }
+  const curAdv = () => S.advertisers.find(a => a.name === S.adv) || null;
+
+  /* ---------- 검사 규칙 ---------- */
+  const DOTS = '\u00B7\u2027\u2219\u22C5\u30FB\u318D\u0387\uFF65';
+  const DOT_RE = new RegExp('[' + DOTS + ']', 'g');
+  const INV_SRC = '[\\u00A0\\u3000\\u200B-\\u200F\\u202A-\\u202E\\u2060-\\u2064\\uFEFF\\u00AD\\u0000-\\u0008\\u000B\\u000C\\u000E-\\u001F\\u007F]';
+  const INV_RE = new RegExp(INV_SRC, 'g'), INV_ONE = new RegExp(INV_SRC);
+  const INV_NAME = { '\u00A0':'붙는 공백(NBSP)', '\u3000':'전각 공백', '\u200B':'폭 없는 공백', '\u200C':'ZWNJ', '\u200D':'ZWJ', '\uFEFF':'BOM', '\u2060':'단어 잇기 문자', '\u00AD':'숨은 하이픈', '\u200E':'방향 표시', '\u200F':'방향 표시' };
+  const EMOJI_ONE = /[\p{Extended_Pictographic}\uFE0F\u20E3]/u;
+  const OK_CHAR = /[가-힣ㄱ-ㅎㅏ-ㅣA-Za-z0-9 .,!?%()\[\]\-+\/:~'"&{}]/;
+  const KW_RE = /\{keyword:([^{}]*)\}/gi;
+  const countLen = s => Array.from(String(s).replace(KW_RE, '$1')).length;
+  const uniq = a => [...new Set(a)];
+  const escRe = s => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+
+  function ruleRe(word){
+    const chars = Array.from(String(word || '').replace(/[\s,]/g, ''));
+    if(!chars.length) return null;
+    let src = chars.map(escRe).join('[\\s,]*');
+    if(/\d/.test(chars[0])) src = '(?<![0-9])' + src;
+    if(/\d/.test(chars[chars.length - 1])) src += '(?![0-9])';
+    return new RegExp(src, 'gi');
+  }
+  // "12,000건"을 "13000건"으로 바꿀 때는 쉼표 표기를 따라 "13,000건"으로
+  function likeFormat(m, to){ return (/,/.test(m) && /^\d{4,}/.test(to)) ? to.replace(/^\d+/, d => Number(d).toLocaleString('en-US')) : to; }
+
+  function checkText(text, field, adv){
+    const issues = []; let fix = text, hasDot = false;
+    if(!text.trim()){
+      if(field.required) issues.push({ level:'err', reason:`${field.label} 칸이 비어 있어요`, show:'(빈칸)', hl:[] });
+      return { issues, fix, hasDot };
+    }
+    // {keyword:기본문구} 문법
+    const o = (text.match(/\{/g) || []).length, c = (text.match(/\}/g) || []).length;
+    let kwFix = false;
+    if(o !== c) issues.push({ level:'err', reason:'{ } 괄호 짝이 맞지 않아요', show:'{ }', hl:['{', '}'] });
+    for(const m of text.matchAll(/\{[^{}]*\}/g)){
+      const t = m[0];
+      if(/^\{\s*keyword\s*:\s*\}$/i.test(t)) issues.push({ level:'err', reason:'키워드 삽입의 기본문구가 비어 있어요', show:t, hl:[t] });
+      else if(!/^\{keyword:[^{}\s][^{}]*\}$/i.test(t) || /\s\}$/.test(t)){ issues.push({ level:'err', reason:'키워드 삽입 문법이 달라요 — {keyword:기본문구} 모양이어야 해요', show:t, hl:[t] }); kwFix = true; }
+    }
+    // 글자 수
+    const n = countLen(text);
+    if(n > field.limit) issues.push({ level:'err', reason:`글자 수 초과 — ${n}자 (최대 ${field.limit}자, 공백 포함). 직접 줄여주세요`, show:`${n}/${field.limit}자`, hl:[] });
+    // 가운뎃점
+    const dots = text.match(DOT_RE);
+    if(dots){ hasDot = true; issues.push({ level:'err', reason:'가운뎃점(·)은 등록 오류가 났던 문자예요 → "/"로 바꾼 수정안을 넣었어요', show:uniq(dots).join(' '), hl:uniq(dots) }); fix = fix.replace(DOT_RE, '/'); }
+    // 보이지 않는 문자
+    const inv = text.match(INV_RE);
+    if(inv){
+      const u = uniq(inv);
+      issues.push({ level:'warn', reason:'보이지 않는 문자가 있어요: ' + u.map(ch => INV_NAME[ch] || ('U+' + ch.charCodeAt(0).toString(16).toUpperCase().padStart(4, '0'))).join(', ') + ' → 수정안에서 정리했어요', show:'(보이지 않음)', hl:u });
+      fix = fix.replace(/[\u00A0\u3000]/g, ' ').replace(INV_RE, '');
+    }
+    if(/[\t\r\n]/.test(text)){ issues.push({ level:'warn', reason:'줄바꿈이나 탭이 들어 있어요 → 수정안에서 띄어쓰기로 바꿨어요', show:'(줄바꿈)', hl:[] }); fix = fix.replace(/[\t\r\n]+/g, ' '); }
+    if(fix !== fix.trim() || / {2,}/.test(fix)){ issues.push({ level:'warn', reason:'앞뒤 공백이나 두 칸 띄어쓰기가 있어요 → 수정안에서 정리했어요', show:'(공백)', hl:[] }); fix = fix.trim().replace(/ {2,}/g, ' '); }
+    // 이모지 · 그 밖의 특수문자
+    const chars = Array.from(text);
+    const emo = uniq(chars.filter(ch => EMOJI_ONE.test(ch)));
+    if(emo.length) issues.push({ level:'warn', reason:'이모지가 있어요 — 네이버에서 등록이 안 될 수 있어요', show:emo.join(' '), hl:emo });
+    const others = uniq(chars.filter(ch => !OK_CHAR.test(ch) && !DOTS.includes(ch) && !INV_ONE.test(ch) && !/[\t\r\n]/.test(ch) && !EMOJI_ONE.test(ch)));
+    if(others.length) issues.push({ level:'warn', reason:'특수문자가 있어요 — 네이버 등록 기준에 맞는지 확인해주세요', show:others.join(' '), hl:others });
+    // 광고주 금지·주의 표현
+    if(adv) for(const rule of adv.rules){
+      const re = ruleRe(rule.word); if(!re) continue;
+      const found = uniq(text.match(re) || []); if(!found.length) continue;
+      const ban = rule.level !== '주의'; const to = String(rule.to || '').trim();
+      issues.push({ level:ban ? 'err' : 'warn', reason:`${adv.name} ${ban ? '금지' : '주의'} 표현 "${rule.word}"` + (to ? ` → "${to}"(으)로 바꾼 수정안을 넣었어요` : ' — 직접 고쳐주세요'), show:found.join(', '), hl:found });
+      if(to) fix = fix.replace(ruleRe(rule.word), m => likeFormat(m, to));
+    }
+    if(kwFix) fix = fix.replace(/\{\s*keyword\s*:\s*([^{}]*?)\s*\}/gi, (m, a) => a ? '{keyword:' + a + '}' : m);
+    return { issues, fix, hasDot };
+  }
+
+  function checkUrl(text){
+    const issues = []; let fix = text; const t = text.trim();
+    if(!t){ issues.push({ level:'err', reason:'URL이 비어 있어요', show:'(빈칸)', hl:[] }); return { issues, fix }; }
+    if(/\s/.test(text)){ issues.push({ level:'err', reason:'URL에 띄어쓰기(공백)가 있어요 → 수정안에서 뺐어요', show:'(공백)', hl:[] }); fix = text.replace(/\s+/g, ''); }
+    if(!/^https?:\/\//i.test(fix)){ issues.push({ level:'err', reason:'http:// 또는 https://로 시작하지 않아요 → 앞에 https://를 붙인 수정안을 넣었어요', show:fix.slice(0, 12), hl:[] }); fix = 'https://' + fix.replace(/^\/+/, ''); }
+    else if(/^http:\/\//i.test(fix)) issues.push({ level:'warn', reason:'https가 아닌 http 주소예요', show:'http://', hl:['http://'] });
+    const ko = t.match(/[가-힣]+/g);
+    if(ko) issues.push({ level:'warn', reason:'주소에 한글이 있어요 — 제대로 열리는지 확인해주세요', show:uniq(ko).join(' '), hl:uniq(ko) });
+    return { issues, fix };
+  }
+  function hostOf(u){
+    const t = String(u || '').trim(); if(!t) return '';
+    try{ return new URL(/^https?:/i.test(t) ? t : 'https://' + t).hostname.toLowerCase().replace(/^(www|m)\./, ''); }catch(e){ return ''; }
+  }
+
+  /* ---------- 열 찾기 ---------- */
+  const splitH = s => String(s || '').split(',').map(KX.hnorm).filter(Boolean);
+  function isKnown(v){
+    if(!v) return false;
+    if(S.fields.some(f => splitH(f.headers).includes(v))) return true;
+    return v.endsWith('url') || ['소재id','확장소재id','캠페인명','그룹명','광고그룹명','광고그룹id'].includes(v);
+  }
+  function mapColumns(hdr, sheetName){
+    const cols = { fields:[], urls:[], id:-1, group:-1, campaign:-1 };
+    hdr.forEach((h, c) => {
+      const n = KX.hnorm(h); if(!n) return;
+      const f = S.fields.find(f => splitH(f.headers).includes(n));
+      if(f){ cols.fields.push({ c, field:f, header:String(h).trim() }); return; }
+      if(n.endsWith('url')){ cols.urls.push({ c, header:String(h).trim(), kind: /모바일|mobile/.test(n) ? 'm' : (/pc/.test(n) ? 'pc' : '') }); return; }
+      if(cols.id < 0 && /소재id$/.test(n)) cols.id = c;
+      if(cols.group < 0 && /^(광고)?그룹(명|id)$/.test(n)) cols.group = c;
+      if(cols.campaign < 0 && /^캠페인(명)?$/.test(n)) cols.campaign = c;
+    });
+    // 확장소재 시트: 열 이름이 "내용" 같은 경우 시트 이름(예: "추가제목")으로 기준을 고름
+    if(!cols.fields.length){
+      const sn = KX.hnorm(sheetName);
+      const f = S.fields.slice().sort((a, b) => b.label.length - a.label.length).find(f => sn.includes(KX.hnorm(f.label)));
+      if(f){
+        const c = hdr.findIndex(h => ['내용','문구','텍스트','확장소재내용','소재내용'].includes(KX.hnorm(h)));
+        if(c >= 0) cols.fields.push({ c, field:f, header:String(hdr[c]).trim() + '→' + f.label });
+      }
+    }
+    return cols;
+  }
+
+  /* ---------- 검사 ---------- */
+  let T = null, cells = null, filter = 'all';
+  function analyze(){
+    const adv = curAdv();
+    cells = []; const notes = []; let nErr = 0, nWarn = 0, nOk = 0;
+    T.sheets.forEach((sh, si) => {
+      const aoa = sh.aoa;
+      const h = KX.findHeader(aoa, isKnown);
+      if(h < 0){ if(aoa.length) notes.push(`<b>${KX.esc(sh.name)}</b>: 검사할 열이 없어 건너뜀`); return; }
+      const cols = mapColumns(aoa[h], sh.name);
+      if(!cols.fields.length && !cols.urls.length){ notes.push(`<b>${KX.esc(sh.name)}</b>: 검사할 열이 없어 건너뜀`); return; }
+      notes.push(`<b>${KX.esc(sh.name)}</b>: ` + cols.fields.map(f => `${KX.esc(f.header)}(${f.field.limit}자)`).concat(cols.urls.map(u => KX.esc(u.header))).join(', '));
+      const dup = new Map();
+      for(let r = h + 1; r < aoa.length; r++){
+        const row = aoa[r] || [];
+        if(!row.some(v => String(v).trim() !== '')) continue;
+        const cell = i => (i >= 0 && row[i] != null) ? String(row[i]) : '';
+        const base = { si, r, sheet:sh.name, rowNo:sh.r0 + r + 1, id:cell(cols.id), group:cell(cols.group), campaign:cell(cols.campaign) };
+        const rc = [];
+        const get = (c, label, limit, text) => {
+          let x = rc.find(z => z.c === c);
+          if(!x){ x = Object.assign({}, base, { c, label, limit, orig:text, issues:[], auto:text, value:text, approved:false, hasDot:false }); rc.push(x); }
+          return x;
+        };
+        for(const fc of cols.fields){
+          const text = cell(fc.c); const res = checkText(text, fc.field, adv);
+          if(res.issues.length){ const x = get(fc.c, fc.field.label, fc.field.limit, text); x.issues.push(...res.issues); x.auto = x.value = res.fix; x.hasDot = res.hasDot; }
+        }
+        const hosts = {};
+        for(const u of cols.urls){
+          const text = cell(u.c); const res = checkUrl(text);
+          if(u.kind) hosts[u.kind] = { host:hostOf(text), u, text };
+          if(res.issues.length){ const x = get(u.c, u.header, 0, text); x.issues.push(...res.issues); x.auto = x.value = res.fix; }
+        }
+        if(hosts.pc && hosts.m && hosts.pc.host && hosts.m.host && hosts.pc.host !== hosts.m.host){
+          get(hosts.m.u.c, hosts.m.u.header, 0, hosts.m.text).issues.push({ level:'warn', reason:`PC와 모바일 주소의 도메인이 달라요 (${hosts.pc.host} / ${hosts.m.host})`, show:hosts.m.host, hl:[] });
+        }
+        if(cols.fields.length){
+          const sig = cols.fields.map(fc => cell(fc.c).trim()).join('\u0001');
+          if(sig.replace(/\u0001/g, '')){
+            const dk = base.group + '\u0002' + sig;
+            if(dup.has(dk)){
+              const fc = cols.fields[0];
+              get(fc.c, fc.field.label, fc.field.limit, cell(fc.c)).issues.push({ level:'warn', reason:`${cols.group >= 0 ? '같은 그룹' : '같은 시트'}에 똑같은 소재가 있어요 (${dup.get(dk)}행과 같음)`, show:'(중복)', hl:[] });
+            } else dup.set(dk, base.rowNo);
+          }
+        }
+        cells.push(...rc);
+        if(rc.some(x => x.issues.some(i => i.level === 'err'))) nErr++;
+        else if(rc.length) nWarn++;
+        else nOk++;
+      }
+    });
+    return { nErr, nWarn, nOk, notes };
+  }
+
+  /* ---------- 화면 ---------- */
+  const worst = c => c.issues.some(i => i.level === 'err') ? 'err' : 'warn';
+  function highlight(text, hl){
+    const parts = uniq(hl.filter(Boolean)).sort((a, b) => b.length - a.length);
+    const vis = s => KX.esc(s).replace(new RegExp(INV_SRC, 'g'), '⍽');
+    if(!parts.length) return vis(text) || '<span style="color:var(--ink-soft);">(빈칸)</span>';
+    const re = new RegExp('(' + parts.map(escRe).join('|') + ')', 'g');
+    return text.split(re).map((p, i) => i % 2 ? `<mark>${vis(p)}</mark>` : vis(p)).join('') || '<span style="color:var(--ink-soft);">(빈칸)</span>';
+  }
+  function diffHtml(a, b){
+    if(a === b) return '';
+    let s = 0; while(s < a.length && s < b.length && a[s] === b[s]) s++;
+    let e = 0; while(e < a.length - s && e < b.length - s && a[a.length - 1 - e] === b[b.length - 1 - e]) e++;
+    const oldMid = a.slice(s, a.length - e), newMid = b.slice(s, b.length - e);
+    return '바뀐 부분: ' + (oldMid ? `<mark>${KX.esc(oldMid).replace(new RegExp(INV_SRC, 'g'), '⍽')}</mark>` : '(없음)') + ' → ' + (newMid ? `<mark class="chg">${KX.esc(newMid)}</mark>` : '(삭제)');
+  }
+  function cntHtml(c){
+    if(!c.limit) return '';
+    const n = countLen(c.value);
+    return `<div class="ac-cnt${n > c.limit ? ' over' : ''}">${n}/${c.limit}자</div>`;
+  }
+  function updateApCount(){ $('ac_apCount').textContent = cells ? cells.filter(c => c.approved && c.value !== c.orig).length : 0; }
+  function renderTable(){
+    const rows = [];
+    cells.forEach((c, k) => {
+      const w = worst(c);
+      if(filter !== 'all' && filter !== w) return;
+      const shows = uniq(c.issues.map(i => i.show).filter(Boolean));
+      rows.push(`<tr data-k="${k}">
+        <td><input type="checkbox" class="ac-ap"${c.approved ? ' checked' : ''} title="체크하면 수정본에 반영"></td>
+        <td style="white-space:nowrap;">${T.kind === 'xlsx' ? `<b>${KX.esc(c.sheet)}</b> · ` : ''}${c.rowNo}행${c.id ? `<div class="hint" style="margin:2px 0 0;">${KX.esc(c.id)}</div>` : ''}${c.group ? `<div class="hint" style="margin:0;">${KX.esc(c.group)}</div>` : ''}</td>
+        <td style="white-space:nowrap;">${KX.esc(c.label)}</td>
+        <td><span class="ac-badge ${w}">${w === 'err' ? '오류' : '확인 필요'}</span></td>
+        <td class="ac-chars">${shows.map(s => `<mark>${KX.esc(s)}</mark>`).join(' ')}</td>
+        <td><ul class="ac-reasons">${c.issues.map(i => `<li>${KX.esc(i.reason)}</li>`).join('')}</ul></td>
+        <td class="ac-orig">${highlight(c.orig, c.issues.flatMap(i => i.hl || []))}</td>
+        <td><input type="text" class="ac-fix" value="${KX.esc(c.value)}"><span class="ac-cntwrap">${cntHtml(c)}</span><div class="ac-diff">${diffHtml(c.orig, c.value)}</div></td>
+      </tr>`);
+    });
+    $('ac_body').innerHTML = rows.join('') || `<tr><td colspan="8" style="color:var(--ink-soft);padding:16px;">${cells.length ? '이 조건에 맞는 문제가 없어요.' : '문제가 없어요. 모든 소재가 정상이에요 🎉'}</td></tr>`;
+    updateApCount();
+  }
+  $('ac_body').addEventListener('change', e => {
+    if(!e.target.classList.contains('ac-ap')) return;
+    const c = cells[+e.target.closest('tr').dataset.k]; c.approved = e.target.checked; updateApCount();
+  });
+  $('ac_body').addEventListener('input', e => {
+    if(!e.target.classList.contains('ac-fix')) return;
+    const tr = e.target.closest('tr'); const c = cells[+tr.dataset.k];
+    c.value = e.target.value; c.approved = true; tr.querySelector('.ac-ap').checked = true;
+    tr.querySelector('.ac-cntwrap').innerHTML = cntHtml(c);
+    tr.querySelector('.ac-diff').innerHTML = diffHtml(c.orig, c.value);
+    updateApCount();
+  });
+  document.querySelectorAll('input[name="ac_filter"]').forEach(r => r.addEventListener('change', () => { filter = r.value; if(cells) renderTable(); }));
+  $('ac_approveDots').addEventListener('click', () => { if(!cells) return; cells.forEach(c => { if(c.hasDot && c.value !== c.orig) c.approved = true; }); renderTable(); });
+  $('ac_approveAuto').addEventListener('click', () => { if(!cells) return; cells.forEach(c => { if(c.auto !== c.orig && c.value !== c.orig) c.approved = true; }); renderTable(); });
+  $('ac_clear').addEventListener('click', () => { if(!cells) return; cells.forEach(c => { c.approved = false; }); renderTable(); });
+
+  KX.setupDrop($('ac_drop'), $('ac_file'), async f => {
+    $('ac_fileName').textContent = f.name; $('ac_fileMeta').textContent = '읽는 중…';
+    try{
+      T = await KX.readTable(f); cells = null; $('ac_out').style.display = 'none';
+      $('ac_drop').classList.add('filled'); $('ac_run').disabled = false;
+      $('ac_fileMeta').textContent = T.kind === 'csv'
+        ? `CSV · ${T.encoding} · ${Math.max(0, T.sheets[0].aoa.length).toLocaleString()}줄`
+        : `엑셀 · 시트 ${T.sheets.length}개 (${T.sheets.map(s => s.name).join(', ')})`;
+      runCheck();
+    }catch(e){
+      T = null; $('ac_drop').classList.remove('filled'); $('ac_run').disabled = true;
+      $('ac_fileMeta').innerHTML = '<span style="color:var(--danger);font-weight:700;">파일을 읽지 못했어요: ' + KX.esc(e.message || e) + '</span>';
+    }
+  });
+  function runCheck(){
+    if(!T) return;
+    const st = $('ac_status');
+    const r = analyze();
+    $('ac_sErr').textContent = r.nErr.toLocaleString();
+    $('ac_sWarn').textContent = r.nWarn.toLocaleString();
+    $('ac_sOk').textContent = r.nOk.toLocaleString();
+    $('ac_sAll').textContent = (r.nErr + r.nWarn + r.nOk).toLocaleString();
+    const adv = curAdv();
+    $('ac_sheets').innerHTML = '검사한 열 — ' + r.notes.join(' / ') + '<br>금지 표현 기준: ' + (adv ? `<b>${KX.esc(adv.name)}</b> (${adv.rules.length}개)` : '검사 안 함');
+    $('ac_out').style.display = '';
+    renderTable();
+    if(!(r.nErr + r.nWarn + r.nOk)) KX.show(st, 'warn', '검사할 소재를 찾지 못했어요. 파일 첫 줄 근처에 "제목", "설명문구" 같은 열 이름이 있는지 확인해주세요. 열 이름이 다르면 아래 "검사 기준 고치기"에서 추가할 수 있어요.');
+    else KX.show(st, r.nErr ? 'error' : (r.nWarn ? 'warn' : 'ok'), `검사 완료 — 오류 ${r.nErr}개 · 확인 필요 ${r.nWarn}개 · 정상 ${r.nOk}개`);
+  }
+  $('ac_run').addEventListener('click', runCheck);
+  $('ac_adv').addEventListener('change', () => { S.adv = $('ac_adv').value; KX.store(KEY, S); renderSettings(); if(T && cells) KX.show($('ac_status'), 'warn', '광고주가 바뀌었어요. "검사하기"를 다시 눌러주세요.'); });
+
+  $('ac_download').addEventListener('click', async () => {
+    const st = $('ac_dlStatus'); if(!T || !cells) return;
+    const ap = cells.filter(c => c.approved && c.value !== c.orig);
+    if(!ap.length){ KX.show(st, 'warn', '승인한 수정이 없어요. 표의 "반영" 칸을 체크해주세요.'); return; }
+    const base = T.name.replace(/\.[^.]+$/, '');
+    try{
+      if(T.kind === 'csv'){
+        const rows = T.sheets[0].aoa.map(r => r.slice());
+        for(const c of ap){ while(rows[c.r].length <= c.c) rows[c.r].push(''); rows[c.r][c.c] = c.value; }
+        let text = KX.toCSV(rows, T.delim, T.eol); if(T.trailing) text += T.eol;
+        await saveFile(base + '_수정본.csv', new Blob(['\uFEFF' + text], { type:'text/csv;charset=utf-8' }));
+      } else {
+        const wb = XLSX.read(new Uint8Array(T.buf), { type:'array' });   // 원본을 새로 읽어서 고침(화면 데이터와 분리)
+        for(const c of ap){
+          const sh = T.sheets[c.si]; const ws = wb.Sheets[sh.name];
+          ws[XLSX.utils.encode_cell({ r:sh.r0 + c.r, c:sh.c0 + c.c })] = { t:'s', v:c.value };
+        }
+        const r = await saveWorkbookFile(wb, base + '_수정본.xlsx'); if(!r.ok) throw r.err;
+      }
+      KX.show(st, 'ok', `수정본을 저장했어요. (${ap.length}칸 반영 · 원본 파일은 그대로예요)`);
+    }catch(e){ KX.show(st, 'error', downloadErrorMessage(e)); }
+  });
+  $('ac_report').addEventListener('click', async () => {
+    const st = $('ac_dlStatus'); if(!cells) return;
+    const aoa = [['시트','행','소재ID','캠페인명','그룹명','항목','판정','문제 글자','이유','원문','수정안','반영']];
+    cells.forEach(c => aoa.push([c.sheet, c.rowNo, c.id, c.campaign, c.group, c.label, worst(c) === 'err' ? '오류' : '확인 필요',
+      uniq(c.issues.map(i => i.show)).join(' '), c.issues.map(i => i.reason).join('\n'), c.orig, c.value, c.approved && c.value !== c.orig ? 'O' : '']));
+    const wb = XLSX.utils.book_new(); const ws = XLSX.utils.aoa_to_sheet(aoa);
+    ws['!cols'] = [{wch:12},{wch:6},{wch:22},{wch:16},{wch:16},{wch:10},{wch:9},{wch:14},{wch:50},{wch:40},{wch:40},{wch:5}];
+    XLSX.utils.book_append_sheet(wb, ws, '검사 결과');
+    const r = await saveWorkbookFile(wb, T.name.replace(/\.[^.]+$/, '') + '_검사결과.xlsx');
+    KX.show(st, r.ok ? 'ok' : 'error', r.ok ? `검사 결과표를 저장했어요. (${cells.length}칸)` : downloadErrorMessage(r.err));
+  });
+
+  /* ---------- 검사 기준 설정 ---------- */
+  function renderAdvSelect(){
+    $('ac_adv').innerHTML = '<option value="">(금지 표현 검사 안 함)</option>' + S.advertisers.map(a => `<option value="${KX.esc(a.name)}"${a.name === S.adv ? ' selected' : ''}>${KX.esc(a.name)}</option>`).join('');
+    if(!curAdv()) $('ac_adv').value = '';
+  }
+  function renderSettings(){
+    renderAdvSelect();
+    $('ac_fieldsBody').innerHTML = S.fields.map((f, i) => `<tr data-i="${i}">
+      <td><input type="text" data-k="label" value="${KX.esc(f.label)}"></td>
+      <td><input type="number" data-k="limit" min="1" value="${f.limit}"></td>
+      <td><input type="text" data-k="headers" value="${KX.esc(f.headers)}"></td>
+      <td style="text-align:center;"><input type="checkbox" data-k="required"${f.required ? ' checked' : ''}></td>
+      <td><button class="ghost" type="button" data-del="1">✕</button></td></tr>`).join('');
+    const adv = curAdv();
+    $('ac_ruleAdvName').textContent = adv ? adv.name : '광고주를 위에서 고르거나 새로 만들어주세요';
+    $('ac_rulesWrap').style.display = adv ? '' : 'none';
+    $('ac_advRename').style.display = $('ac_advDel').style.display = adv ? '' : 'none';
+    if(adv) $('ac_rulesBody').innerHTML = adv.rules.map((r, i) => `<tr data-i="${i}">
+      <td><input type="text" data-k="word" value="${KX.esc(r.word)}" placeholder="예) 본사"></td>
+      <td><select class="mon-select" data-k="level"><option value="금지"${r.level !== '주의' ? ' selected' : ''}>금지 (오류)</option><option value="주의"${r.level === '주의' ? ' selected' : ''}>주의 (확인 필요)</option></select></td>
+      <td><input type="text" data-k="to" value="${KX.esc(r.to || '')}" placeholder="비우면 직접 고치기"></td>
+      <td><button class="ghost" type="button" data-del="1">✕</button></td></tr>`).join('') || '<tr><td colspan="4" style="color:var(--ink-soft);">아직 표현이 없어요.</td></tr>';
+  }
+  function bindTable(tbody, getList, onDelete){
+    tbody.addEventListener('input', e => {
+      const k = e.target.dataset.k; const tr = e.target.closest('tr[data-i]'); if(!k || !tr) return;
+      const item = getList()[+tr.dataset.i];
+      item[k] = e.target.type === 'checkbox' ? e.target.checked : (e.target.type === 'number' ? (parseInt(e.target.value, 10) || 1) : e.target.value);
+      saveS();
+    });
+    tbody.addEventListener('click', e => {
+      const b = e.target.closest('[data-del]'); if(!b) return;
+      const tr = b.closest('tr[data-i]'); onDelete(+tr.dataset.i);
+    });
+  }
+  bindTable($('ac_fieldsBody'), () => S.fields, i => {
+    if(S.fields.length <= 1){ alert('글자 수 항목은 하나 이상 있어야 해요.'); return; }
+    if(!confirm(`"${S.fields[i].label}" 항목을 지울까요?`)) return;
+    S.fields.splice(i, 1); saveS(); renderSettings();
+  });
+  bindTable($('ac_rulesBody'), () => (curAdv() || { rules:[] }).rules, i => { curAdv().rules.splice(i, 1); saveS(); renderSettings(); });
+  // select/checkbox는 input 이벤트가 안 오는 브라우저가 있어 change로도 저장
+  [$('ac_fieldsBody'), $('ac_rulesBody')].forEach(tb => tb.addEventListener('change', e => {
+    const k = e.target.dataset.k; const tr = e.target.closest('tr[data-i]'); if(!k || !tr) return;
+    const list = tb.id === 'ac_fieldsBody' ? S.fields : (curAdv() || { rules:[] }).rules;
+    const item = list[+tr.dataset.i]; if(!item) return;
+    item[k] = e.target.type === 'checkbox' ? e.target.checked : (e.target.type === 'number' ? (parseInt(e.target.value, 10) || 1) : e.target.value);
+    saveS();
+  }));
+  $('ac_fieldAdd').addEventListener('click', () => { S.fields.push({ label:'새 항목', limit:20, headers:'', required:false }); saveS(); renderSettings(); });
+  $('ac_ruleAdd').addEventListener('click', () => { const a = curAdv(); if(!a) return; a.rules.push({ word:'', level:'금지', to:'' }); saveS(); renderSettings(); const ins = $('ac_rulesBody').querySelectorAll('input[data-k="word"]'); if(ins.length) ins[ins.length - 1].focus(); });
+  $('ac_advNew').addEventListener('click', () => {
+    const name = (prompt('광고주 이름을 적어주세요') || '').trim(); if(!name) return;
+    if(S.advertisers.some(a => a.name === name)){ alert('같은 이름의 광고주가 이미 있어요.'); return; }
+    S.advertisers.push({ name, rules:[] }); S.adv = name; saveS(); renderSettings();
+  });
+  $('ac_advRename').addEventListener('click', () => {
+    const a = curAdv(); if(!a) return; const name = (prompt('새 이름', a.name) || '').trim(); if(!name || name === a.name) return;
+    if(S.advertisers.some(x => x.name === name)){ alert('같은 이름의 광고주가 이미 있어요.'); return; }
+    a.name = name; S.adv = name; saveS(); renderSettings();
+  });
+  $('ac_advDel').addEventListener('click', () => {
+    const a = curAdv(); if(!a || !confirm(`"${a.name}"과(와) 금지 표현 ${a.rules.length}개를 삭제할까요?`)) return;
+    S.advertisers = S.advertisers.filter(x => x !== a); S.adv = S.advertisers[0] ? S.advertisers[0].name : ''; saveS(); renderSettings();
+  });
+  $('ac_reset').addEventListener('click', () => {
+    if(!confirm('글자 수 기준과 광고주별 금지 표현을 처음 설정으로 되돌릴까요? (직접 추가한 광고주도 지워져요)')) return;
+    S = KX.clone(DEF); saveS(); renderSettings();
+  });
+  window.addEventListener('kx:settings', () => { loadS(); renderSettings(); });
+  loadS(); renderSettings();
 })();
 
 </script>
